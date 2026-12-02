@@ -1,0 +1,2 @@
+ALTER TABLE report_jobs ADD COLUMN export_settings_json TEXT NOT NULL DEFAULT '{"layout":"punches","blankRowBetweenEmployees":false,"csvBom":false,"rules":{"earlyBonus":{"enabled":false,"startMinute":300,"endMinuteExclusive":453,"hours":0.5,"excludedDepartmentIds":[]},"lateness":{"enabled":false,"startMinuteInclusive":481,"endMinuteInclusive":720,"referenceMinute":480},"exitOvertime":{"enabled":false,"afterMinuteExclusive":1110,"blockMinutes":30}}}'
+  CHECK (json_valid(export_settings_json) AND length(CAST(export_settings_json AS BLOB)) <= 65536);
