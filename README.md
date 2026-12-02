@@ -14,6 +14,10 @@ Aplicación autoalojada para consultar asistencias de ZKTeco BioTime y generar p
 
 La interfaz está en español. La aplicación y el worker se ejecutan como procesos Node.js locales; **no requiere Docker**.
 
+### Papeleta genérica de referencia
+
+El repositorio incluye [`papeleta_horarios_generica.svg`](./papeleta_horarios_generica.svg), un diseño vectorial de referencia en tamaño carta horizontal para papeletas de horarios. Se puede abrir en un navegador o editor SVG y adaptar como base visual.
+
 ## Requisitos
 
 - Node.js 24.x y npm.
