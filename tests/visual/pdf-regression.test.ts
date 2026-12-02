@@ -60,6 +60,20 @@ afterEach(() => {
 });
 
 describe("server PDF renderer proof of concept", () => {
+  it("renders attendance table headings with readable contrast", async () => {
+    const header = await sharp(rasterizePdf(createPdf({ punches: 1 })))
+      .extract({ left: 45, top: 180, width: 250, height: 16 })
+      .removeAlpha()
+      .raw()
+      .toBuffer();
+    let brightPixels = 0;
+    for (let offset = 0; offset < header.length; offset += 3) {
+      if (header[offset] > 220 && header[offset + 1] > 220 && header[offset + 2] > 220) brightPixels += 1;
+    }
+
+    expect(brightPixels).toBeGreaterThan(50);
+  });
+
   it("renders 14 punches with the synthetic 16-bit PNG on one landscape letter page", () => {
     const pdf = createPdf({ punches: 14 });
     const inspected = inspectPdf(pdf);

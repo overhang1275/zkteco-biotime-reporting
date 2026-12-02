@@ -90,7 +90,12 @@ export function renderAttendancePdf(rawInput: unknown, hooks: PdfRenderHooks): B
       return {
       head: [["Fecha", "Hora", "Dispositivo"]],
       styles: { font: table.fontFamily, fontSize: table.fontSize, textColor: hexToRgb(table.color) },
-      headStyles: { fontStyle: "bold" as const, halign: "center" as const, fillColor: [0, 0, 0] as [number, number, number] },
+      headStyles: {
+        fontStyle: "bold" as const,
+        halign: "center" as const,
+        fillColor: [31, 41, 55] as [number, number, number],
+        textColor: [255, 255, 255] as [number, number, number],
+      },
       tableWidth: table.width / 72,
       startY: table.y / 72,
       margin: {
