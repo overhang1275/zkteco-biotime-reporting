@@ -1,0 +1,40 @@
+# Dependencies and generated output
+/docs/
+/AGENTS.md
+/node_modules/
+/.next/
+/out/
+/coverage/
+/playwright-report/
+/test-results/
+/.playwright-cli/
+/.superpowers/
+/graphify-out/
+/.worktrees/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+next-env.d.ts
+
+# Local secrets (keep the documented template)
+.env
+.env.*
+!.env.example
+
+# Runtime state, database files, and local backups
+/data/
+/backups/
+/reports/
+/tmp/
+/temp/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+
+# OS files
+.DS_Store
+Thumbs.db
